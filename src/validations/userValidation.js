@@ -32,15 +32,6 @@ exports.registerUserSchema = Joi.object({
       "string.required": "Password is required",
       "string.min": "Password must be at least 6 characters",
       "string.empty": "Password cannot be empty"
-    }),
-
-  confirmPassword: Joi.string()
-    .required()
-    .valid(Joi.ref("password"))
-    .messages({
-      "string.required": "Confirm password is required",
-      "any.only": "Password and confirm password must match",
-      "string.empty": "Confirm password cannot be empty"
     })
 });
 

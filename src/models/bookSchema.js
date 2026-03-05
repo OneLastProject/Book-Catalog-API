@@ -10,23 +10,20 @@ const bookSchema = new mongoose.Schema(
       type: String,
       required: true
     },
-    publishedYear: {
-      type: Number
-    },
-    createdBy: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      required: true
-    },
     genre: {
       type: String
     },
     price: {
       type: Number
     },
-    quantity: {
-      type: Number,
-      default: 1
+    inStock: {
+      type: Boolean,
+      
+    },
+    createdBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true
     }
   },
   { timestamps: true }

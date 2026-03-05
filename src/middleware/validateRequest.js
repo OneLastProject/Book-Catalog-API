@@ -5,20 +5,20 @@ const validateRequest = (schema) => {
 
     const { error, value } = schema.validate(req.body, {
       abortEarly: false,
-      stripUnknown: true
+      stripUnknown: true,
     });
 
     if (error) {
-      console.log("Validation failed with errors:", error.details);
-      
+      console.log(error);
+
       const errorMessages = error.details.map((err) => ({
         field: err.path.join("."),
-        message: err.message
+        message: err.message,
       }));
 
       return res.status(400).json({
         message: "Validation failed",
-        errors: errorMessages
+        errors: errorMessages,
       });
     }
 

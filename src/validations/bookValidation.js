@@ -51,15 +51,12 @@ exports.createBookSchema = Joi.object({
       "number.positive": "Price must be a positive number"
     }),
 
-  quantity: Joi.number()
-    .integer()
-    .min(1)
+  inStock: Joi.boolean()
     .optional()
     .messages({
-      "number.base": "Quantity must be a number",
-      "number.integer": "Quantity must be an integer",
-      "number.min": "Quantity must be at least 1"
+      "boolean.base": "inStock must be a boolean"
     })
+
 });
 
 // Validation schema for updating a book (all fields optional)
@@ -111,15 +108,9 @@ exports.updateBookSchema = Joi.object({
       "number.positive": "Price must be a positive number"
     }),
 
-  quantity: Joi.number()
-    .integer()
-    .min(1)
+  inStock: Joi.boolean()
     .optional()
     .messages({
-      "number.base": "Quantity must be a number",
-      "number.integer": "Quantity must be an integer",
-      "number.min": "Quantity must be at least 1"
+      "boolean.base": "inStock must be a boolean"
     })
-}).min(1).messages({
-  "object.min": "At least one field is required to update"
 });
